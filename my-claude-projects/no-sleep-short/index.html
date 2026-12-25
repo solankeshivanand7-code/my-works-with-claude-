@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What If You Don’t Sleep For 3 Days?</title>
+<style>
+:root{--bg:#F4F1EA;--fg:#1A1A1E;--bt:#1A1A1E;--bf:#FFD43B;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15151A;--fg:#F4F1EA;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15151A;--fg:#F4F1EA;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px;box-sizing:border-box}
+#st{position:relative;flex:1;min-height:0;aspect-ratio:9/16;max-width:100%;background:#000;border-radius:14px;overflow:hidden}
+canvas{width:100%;height:100%;display:block;object-fit:contain}
+#ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35)}
+button,label{font:inherit}
+button{border:0;border-radius:999px;padding:10px 18px;background:var(--bf);color:var(--bt);font-weight:700;cursor:pointer}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+#ov button{font-size:22px;padding:16px 30px}
+#bar{width:100%;max-width:420px;height:10px;border-radius:5px;background:rgba(128,128,128,.35);cursor:pointer;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--bf)}
+#ct{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+</style></head><body>
+<div id="st"><canvas id="c" aria-label="Animated explainer: what happens if you don’t sleep for three days"></canvas>
+<div id="ov"><button id="go">Play (turn sound on)</button></div></div>
+<div id="bar" title="Seek"><i id="pg"></i></div>
+<div id="ct"><button id="pp">Pause</button><button id="rs">Restart</button>
+<label><input type="checkbox" id="snd" checked> Voice and sound effects</label><span id="tm">0:00</span></div>
+<script>
+const W=1080,H=1920,cv=document.getElementById("c"),x=cv.getContext("2d");cv.width=W;cv.height=H;
+const C={skin:"#E8B89A",pink:"#E57A8A",pinkD:"#C95D6E",red:"#D62839",cy:"#4FD1E8",ye:"#FFD43B",bg:"#F4F1EA",ink:"#1A1A1E",tee:"#3B6EA8",pants:"#4A4F5C",navy:"#0E2A3A",night:"#26304B"};
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,seg=(t,a,b)=>cl((t-a)/(b-a)),eo=t=>1-(1-t)**3,eob=t=>1+2.70158*(t-1)**3+1.70158*(t-1)**2;
+const rnd=i=>{const s=Math.sin(i*127.1)*43758.5453;return s-Math.floor(s)};
+const circ=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,7);x.fill()};
+const rr=(X,Y,w,h,r,f)=>{x.fillStyle=f;x.beginPath();x.roundRect(X,Y,w,h,r);x.fill()};
+const ln=(a,b,c,d,w,s)=>{x.strokeStyle=s;x.lineWidth=w;x.lineCap="round";x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
+const FONT='Inter,"Arial Black",Impact,sans-serif';
+const txt=(s,X,Y,sz,f,rot=0,st=0)=>{x.save();x.translate(X,Y);x.rotate(rot);x.font=`900 ${sz}px ${FONT}`;x.textAlign="center";x.textBaseline="middle";if(st){x.lineJoin="round";x.strokeStyle=C.ink;x.lineWidth=st;x.strokeText(s,0,0)}x.fillStyle=f;x.fillText(s,0,0);x.restore()};
+const pill=(s,X,Y,sz,bg,fg)=>{x.font=`900 ${sz}px ${FONT}`;const w=x.measureText(s).width+sz*.9;rr(X-w/2,Y-sz*.65,w,sz*1.3,sz*.65,bg);txt(s,X,Y,sz,fg)};
+const room=()=>{x.fillStyle=C.bg;x.fillRect(-300,-300,W+600,H+600);x.fillStyle="#E9E4D8";x.fillRect(-300,1180,W+600,900)};
+const xbg=t=>{x.fillStyle=C.navy;x.fillRect(-300,-300,W+600,H+600);x.strokeStyle="rgba(79,209,232,.12)";x.lineWidth=3;for(let i=-2;i<12;i++){x.beginPath();x.moveTo(i*120,-300);x.lineTo(i*120,2200);x.stroke()}x.fillStyle="rgba(79,209,232,.2)";x.fillRect(-300,(t*500)%2400-300,W+600,90)};
+function man(X,Y,s,o={}){x.save();x.translate(X,Y);x.scale(s,s);const xr=o.xray,t=o.t||0;
+ rr(-130,230,110,400,40,xr?C.navy:C.pants);rr(20,230,110,400,40,xr?C.navy:C.pants);
+ if(xr){rr(-170,-90,340,400,60,C.navy);x.strokeStyle=C.cy;x.lineWidth=10;x.beginPath();x.roundRect(-170,-90,340,400,60);x.stroke();for(let i=0;i<4;i++)ln(-90,-20+i*60,90,-20+i*60,10,C.cy);ln(0,-60,0,250,12,C.cy)}else rr(-170,-90,340,400,60,C.tee);
+ ln(-190,-40,-215,230,70,C.tee);circ(-215,250,42,C.skin);
+ if(o.arm==="head"){const hx=130+Math.sin(t*9)*14,hy=-250-Math.abs(Math.sin(t*9))*10;ln(190,-30,hx+20,hy+60,70,C.tee);circ(hx,hy,44,C.skin)}else{ln(190,-40,215,230,70,C.tee);circ(215,250,42,C.skin)}
+ rr(-35,-130,70,70,20,C.skin);circ(0,-250,140,C.skin);
+ x.fillStyle="#3A2A24";x.beginPath();x.arc(0,-250,142,Math.PI*1.06,Math.PI*1.94);x.fill();
+ const e=o.eyes||"n";for(const sx of[-52,52]){const ex=sx,ey=-245;
+  if(e==="wide"){circ(ex,ey,36,"#fff");circ(ex,ey,17,C.ink);circ(ex+6,ey-6,6,"#fff")}
+  else if(e==="closed"){x.strokeStyle=C.ink;x.lineWidth=9;x.lineCap="round";x.beginPath();x.arc(ex,ey-6,20,.15*Math.PI,.85*Math.PI);x.stroke()}
+  else{circ(ex,ey,16,C.ink);circ(ex+5,ey-5,5,"#fff");if(e==="half")rr(ex-26,ey-28,52,28,8,C.skin)}}
+ const b=o.brow||0;ln(-92,-305-b*26,-24,-312-b*14,10,C.ink);ln(24,-312-b*14,92,-305-b*26,10,C.ink);
+ const m=o.mouth||"smile";
+ if(m==="o"){x.fillStyle=C.ink;x.beginPath();x.ellipse(0,-165,26,34,0,0,7);x.fill()}
+ else if(m==="yawn"){x.fillStyle=C.ink;x.beginPath();x.ellipse(0,-160,42,20+(o.mo||0)*50,0,0,7);x.fill()}
+ else if(m==="flat")ln(-36,-165,36,-165,10,C.ink);
+ else{x.strokeStyle=C.ink;x.lineWidth=10;x.lineCap="round";x.beginPath();x.arc(0,-195,46,.2*Math.PI,.8*Math.PI);x.stroke()}
+ x.restore()}
+function brain(X,Y,s,o={}){x.save();x.translate(X,Y);x.rotate(o.rot||0);x.scale(s*(1+(o.sq||0)),s*(1-(o.sq||0)));
+ for(const sx of[-85,85]){x.fillStyle=o.col||C.pink;x.beginPath();x.ellipse(sx,0,135,115,0,0,7);x.fill();if(o.glow){x.strokeStyle=C.cy;x.lineWidth=14;x.stroke()}}
+ x.strokeStyle=C.pinkD;x.lineWidth=10;x.lineCap="round";
+ for(const m of[-1,1]){x.beginPath();x.moveTo(m*190,-30);x.quadraticCurveTo(m*150,-75,m*110,-30);x.quadraticCurveTo(m*70,12,m*40,-40);x.stroke();x.beginPath();x.moveTo(m*180,40);x.quadraticCurveTo(m*130,80,m*90,35);x.quadraticCurveTo(m*60,5,m*30,50);x.stroke()}
+ ln(0,-105,0,105,10,C.pinkD);x.restore()}
+function clock(X,Y,r,a){circ(X,Y,r+14,C.ink);circ(X,Y,r,"#fff");for(let i=0;i<12;i++){const q=i*Math.PI/6;ln(X+Math.sin(q)*r*.84,Y-Math.cos(q)*r*.84,X+Math.sin(q)*r*.94,Y-Math.cos(q)*r*.94,10,C.ink)}
+ ln(X,Y,X+Math.sin(a/12)*r*.5,Y-Math.cos(a/12)*r*.5,18,C.ink);ln(X,Y,X+Math.sin(a)*r*.8,Y-Math.cos(a)*r*.8,12,C.red);circ(X,Y,16,C.ink)}
+function cal(X,Y,big,small,rot=0){x.save();x.translate(X,Y);x.rotate(rot);rr(-196,-216,392,432,40,C.ink);rr(-186,-206,372,412,34,"#fff");rr(-186,-206,372,110,34,C.red);rr(-186,-140,372,44,0,C.red);circ(-90,-216,18,C.ink);circ(90,-216,18,C.ink);txt(big,0,10,190,C.ink);txt(small,0,140,64,C.ink);x.restore()}
+function redX(X,Y,s,a){x.globalAlpha=a;ln(X-130*s,Y-130*s,X+130*s,Y+130*s,56*s,C.red);ln(X+130*s,Y-130*s,X-130*s,Y+130*s,56*s,C.red);x.globalAlpha=1}
+function glass(X,Y,s){x.fillStyle=C.ye;x.strokeStyle=C.ink;x.lineWidth=8;x.beginPath();x.moveTo(X-60*s,Y-80*s);x.lineTo(X+60*s,Y-80*s);x.lineTo(X+20*s,Y+60*s);x.lineTo(X-20*s,Y+60*s);x.closePath();x.fill();x.stroke();ln(X,Y+60*s,X,Y+125*s,8,C.ink);ln(X-45*s,Y+128*s,X+45*s,Y+128*s,10,C.ink)}
+function warn(X,Y,s){x.save();x.translate(X,Y);x.scale(s,s);x.fillStyle=C.red;x.strokeStyle=C.ink;x.lineWidth=14;x.lineJoin="round";x.beginPath();x.moveTo(0,-130);x.lineTo(130,100);x.lineTo(-130,100);x.closePath();x.fill();x.stroke();txt("!",0,25,150,"#fff");x.restore()}
+const dim=a=>{x.fillStyle=`rgba(0,0,0,${a})`;x.fillRect(-300,-300,W+600,H+600)};
+const shots=[
+{d:4.2,f(t){room();clock(540,470,250,t*9);man(540,930,.85,{eyes:"wide",mouth:"o",brow:1});txt("?",850,500+Math.sin(t*5)*14,220,C.ye,.2,26)}},
+{d:2.4,f(t){room();man(540,1040,.8,{eyes:t>1?"closed":"half",mouth:"yawn",mo:.5+.5*Math.sin(t*5),t});cal(540,lerp(-300,540,eob(seg(t,0,.5))),"24","HOURS",Math.sin(t*3)*.04)}},
+{d:3.4,f(t){xbg(t);brain(540,700,1.5,{glow:1,rot:Math.sin(t*8)*.06,sq:Math.sin(t*10)*.03});pill("BRAIN",540,300,80,"#fff",C.ink);[[300,.8],[540,1.3],[780,1.8]].forEach(([gx,s0])=>{const k=eob(seg(t,s0,s0+.3));if(k>0)glass(gx,1060,k*1.1)})}},
+{d:7.2,f(t){room();const v=.1*eo(seg(t,.3,4)),h=900*v/.12,over=v>=.08;rr(430,240,220,920,110,C.ink);rr(440,250,200,900,100,"#fff");x.save();x.beginPath();x.roundRect(440,250,200,900,100);x.clip();rr(440,1150-h,200,h+60,0,over?C.red:C.ye);x.restore();
+ const ly=1150-900*.08/.12,bl=t>4&&Math.sin(t*14)>0;ln(380,ly,700,ly,12,bl?C.ink:C.red);pill("LIMIT 0.08",880,ly,44,C.red,"#fff");txt((v*100/100).toFixed(2)+"%",540,160,160,over?C.red:C.ink,0,0)}},
+{d:3.6,f(t){room();man(540,1000,1.5,{eyes:Math.sin(t*3)>.2?"closed":"half",mouth:"flat",brow:0,t});pill("48 HOURS",540,180,80,C.ink,"#fff");dim(.5*Math.max(0,Math.sin(t*3.4))**2)}},
+{d:4,f(t){room();const p=seg(t,0,3.6);cal(540,300,"30","SEC",0);x.save();x.translate(0,360);const a=p*Math.PI*2;circ(540,620,276,C.ink);circ(540,620,260,"#fff");x.fillStyle=C.ye;x.beginPath();x.moveTo(540,620);x.arc(540,620,240,-Math.PI/2,-Math.PI/2+a);x.fill();ln(540,620,540+Math.sin(a)*220,620-Math.cos(a)*220,16,C.red);circ(540,620,18,C.ink);rr(500,300,80,60,14,C.ink);x.restore();
+ txt("Z",820,560-t*30%80,120,C.cy,.2,14);txt("z",900,420-t*20%60,80,C.cy,.2,10);dim(.5*Math.max(0,Math.sin(t*3.2))**2)}},
+{d:3.8,f(t){room();if(t<2.3){pill("JUST TIRED?",540,640,120,"#fff",C.ink);if(t>1.3){const k=eob(seg(t,1.3,1.55));redX(540,640,k*1.4,1)}}else{cal(540,lerp(-300,640,eob(seg(t,2.3,2.8))),"72","HOURS",Math.sin(t*4)*.03)}}},
+{d:6,f(t){xbg(t);brain(540,640,1.7,{glow:1,rot:Math.sin(t*3)*.04});pill("HALLUCINATIONS",540,250,70,C.ye,C.ink);
+ for(let i=0;i<14;i++){const ph=(t*.5+rnd(i)*3)%1.2,al=Math.sin(Math.min(ph,1)*Math.PI),px=120+rnd(i+9)*840,py=300+rnd(i+4)*800+Math.sin(t*2+i)*20,c=[C.ye,C.red,C.cy][i%3];x.globalAlpha=al*.9;x.fillStyle=c;if(i%3===0)circ(px,py,26,c);else if(i%3===1){x.beginPath();x.moveTo(px,py-30);x.lineTo(px+30,py+24);x.lineTo(px-30,py+24);x.fill()}else rr(px-24,py-24,48,48,10,c);x.globalAlpha=1}
+ if(t>3){rr(120,1000,420,150,50,"#fff");txt("sloo… rrd",330+Math.sin(t*6)*6,1075,64,C.ink)}}},
+{d:4.2,f(t){x.fillStyle=C.night;x.fillRect(-300,-300,W+600,H+600);for(let i=0;i<18;i++)circ(60+rnd(i)*960,80+rnd(i+3)*500,5+rnd(i+7)*5,C.ye);circ(850,300,90,C.ye);circ(885,280,80,C.night);
+ brain(540,520,.9,{sq:Math.sin(t*2)*.02});for(let i=0;i<3;i++){const k=(t*.6+i/3)%1;txt("Z",360+k*180,820-k*260,70+i*10,C.ye,.2,0)}
+ rr(120,990,840,210,50,"#fff");rr(160,900,240,130,50,"#F5F5F5");circ(280,930,120,C.skin);x.fillStyle="#3A2A24";x.beginPath();x.arc(280,930,122,Math.PI,Math.PI*1.9);x.fill();
+ for(const sx of[235,325]){x.strokeStyle=C.ink;x.lineWidth=8;x.lineCap="round";x.beginPath();x.arc(sx,935,16,.15*Math.PI,.85*Math.PI);x.stroke()}
+ x.strokeStyle=C.ink;x.lineWidth=8;x.beginPath();x.arc(280,950,28,.2*Math.PI,.8*Math.PI);x.stroke();rr(330,950,630,250,60,C.tee);rr(330,950,630,60,30,"#2F5886")}},
+{d:3.6,f(t){room();man(540,760,.8,{eyes:t>1.6?"closed":"half",mouth:"flat",t});x.strokeStyle=C.ink;x.lineWidth=70;x.beginPath();x.arc(540,1060,300,0,7);x.stroke();ln(240,1060,840,1060,60,C.ink);ln(540,1060,540,1360,60,C.ink);circ(540,1060,70,C.ink);
+ const k=.9+.1*Math.sin(t*10);warn(200,330,k*.9);warn(880,330,k*.9);dim(.4*Math.max(0,Math.sin(t*3))**2)}},
+{d:3.2,f(t){room();x.fillStyle=C.ye;x.beginPath();for(let i=0;i<24;i++){const r=i%2?330:430,a=i*Math.PI/12+t*.4;x.lineTo(540+Math.cos(a)*r,600+Math.sin(a)*r)}x.fill();man(540,930,.85,{arm:"head",eyes:"n",mouth:"smile",brow:.4,t})}}
+];
+const LN=[
+["What really happens to your body if you stay awake for three days straight?","WHAT *REALLY | HAPPENS IF YOU | STAY *AWAKE | FOR *3 DAYS?"],
+["Well, after just twenty-four hours,","WELL, AFTER *JUST | *24 HOURS"],
+["your brain already performs like you’ve had a few drinks,","YOUR *BRAIN | ALREADY PERFORMS | LIKE A FEW *DRINKS"],
+["about the same as a blood alcohol level of point one zero, which is over the legal limit for driving in the US.","ABOUT THE *SAME | BLOOD *ALCOHOL | OVER THE *LIMIT"],
+["By forty-eight hours, your brain starts sneaking in microsleeps,","BY *48 HOURS | YOUR BRAIN *SNEAKS | IN *MICROSLEEPS"],
+["tiny thirty-second blackouts where you’re technically awake, but not really.","TINY *30-SECOND | *BLACKOUTS | WHERE YOU’RE *AWAKE | BUT NOT *REALLY"],
+["Most people think you’d just feel tired, but by seventy-two hours,","MOST PEOPLE *THINK | YOU’D FEEL *TIRED | BUT BY *72 HOURS"],
+["your brain starts making things up, with hallucinations, slurred speech, and sleep you can’t fight.","YOUR BRAIN *INVENTS | *HALLUCINATIONS | SLURRED *SPEECH | SLEEP YOU *CAN’T FIGHT"],
+["The good news? The early effects fade after a good night’s sleep.","THE GOOD *NEWS | EARLY EFFECTS *FADE | AFTER GOOD *SLEEP"],
+["But if you’re behind the wheel, one microsleep can be enough.","BUT IF YOU’RE | BEHIND THE *WHEEL | ONE *MICROSLEEP | CAN BE *ENOUGH"],
+["So tonight, sleep. Your brain is begging you.","SO *TONIGHT | *SLEEP | YOUR BRAIN | IS *BEGGING YOU"]];
+let acc=0;const S=shots.map((s,i)=>{s.s=acc;acc+=s.d;s.ch=LN[i][1].split("|").map(c=>c.trim());return s});const TOT=acc;
+function caption(sh,lt){const n=sh.ch.length,wts=sh.ch.map(c=>c.length),sum=wts.reduce((a,b)=>a+b),span=sh.d*.94;let a=0,k=0,st=0;for(let i=0;i<n;i++){const e=a+span*wts[i]/sum;if(lt>=a)k=i,st=a;a=e}
+ const words=sh.ch[k].split(" "),sz=130;x.font=`900 ${sz}px ${FONT}`;const ws=words.map(w=>x.measureText(w.replace("*","")).width),sp=x.measureText(" ").width,tw=ws.reduce((p,q)=>p+q)+sp*(words.length-1),fit=Math.min(1,940/tw),pop=eob(seg(lt-st,0,.2))*.35+.65;
+ x.save();x.translate(540,1400);x.scale(fit*pop,fit*pop);let px=-tw/2;words.forEach((w,i)=>{const y=w.startsWith("*"),t=w.replace("*","");x.font=`900 ${sz}px ${FONT}`;x.textAlign="left";x.textBaseline="middle";x.lineJoin="round";x.strokeStyle=C.ink;x.lineWidth=30;x.strokeText(t,px,0);x.fillStyle=y?C.ye:"#fff";x.fillText(t,px,0);px+=ws[i]+sp});x.restore()}
+let T=0,play=false,last=-1,lt0=0,ac=null;const $=id=>document.getElementById(id),snd=()=>$("snd").checked;
+function whoosh(){if(!ac||!snd())return;const n=ac.sampleRate*.25,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=.1;s.connect(g);g.connect(ac.destination);s.start()}
+function say(i){try{speechSynthesis.cancel();if(!snd()||!play)return;const u=new SpeechSynthesisUtterance(LN[i][0]);u.rate=1.12;speechSynthesis.speak(u)}catch(e){}}
+function draw(){let i=S.findIndex((s,j)=>T<s.s+s.d||j===S.length-1);const sh=S[i],lt=Math.min(T-sh.s,sh.d);
+ x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.save();const z=1+.06*seg(lt,0,sh.d)+.05*(1-eo(seg(lt,0,.2)));x.translate(540,800);x.scale(z,z);x.translate(-540,-800);sh.f(lt);x.restore();
+ if(lt<.12){x.fillStyle=`rgba(255,255,255,${.5*(1-lt/.12)})`;x.fillRect(0,0,W,H)}caption(sh,lt);
+ const fo=seg(T,TOT-.7,TOT);if(fo>0)dim(fo*.7);
+ $("pg").style.width=100*T/TOT+"%";$("tm").textContent="0:"+String(Math.floor(T)).padStart(2,"0")+" / 0:"+String(Math.floor(TOT)).padStart(2,"0");
+ if(play&&i!==last){last=i;whoosh();say(i)}}
+function tick(n){const dt=Math.min(.1,(n-lt0)/1000);lt0=n;if(play){T+=dt;if(T>=TOT){T=TOT-.001;play=false;$("pp").textContent="Replay";$("ov").style.display="flex";$("go").textContent="Replay";try{speechSynthesis.cancel()}catch(e){}}}draw();requestAnimationFrame(tick)}
+function start(from){if(from!==undefined){T=from;last=-1}try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}if(T>=TOT-.01){T=0;last=-1}play=true;$("ov").style.display="none";$("pp").textContent="Pause"}
+$("go").onclick=()=>start();
+$("pp").onclick=()=>{if(play){play=false;$("pp").textContent="Play";try{speechSynthesis.cancel()}catch(e){}}else{last=-1;start()}};
+$("rs").onclick=()=>start(0);
+$("bar").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();T=cl((e.clientX-r.left)/r.width)*TOT;last=-1;if(play)start()};
+$("snd").onchange=()=>{if(!snd()){try{speechSynthesis.cancel()}catch(e){}}else if(play){last=-1}};
+requestAnimationFrame(n=>{lt0=n;tick(n)});
+</script></body></html>

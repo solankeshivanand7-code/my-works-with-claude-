@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Don’t Blink: 30s Reel</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#05050a;--fg:#fff}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden}
+#wrap{position:relative;height:100%;aspect-ratio:9/16;max-width:100%}
+canvas{width:100%;height:100%;display:block;border-radius:12px}
+#start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(5,5,10,.85);border-radius:12px;cursor:pointer;text-align:center;padding:24px}
+#start b{font-size:28px}
+#start span{opacity:.7;font-size:14px}
+#start i{font-style:normal;font-size:64px}
+</style>
+</head>
+<body>
+<div id="wrap">
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="start"><i>▶</i><b>Tap to play (30s, loops)</b><span>Screen-record this for your Reel. Captions sit clear of Instagram’s UI.</span></div>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1080,H=1920,CX=540,CY=900,N=240;
+const sm=(a,b,t)=>{t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t)};
+const beats=[
+[0.2,3.2,"Don’t blink.",620,120],
+[0.8,3.2,"Something happens at 0:25 👀",760,52],
+[4,9.5,"Stay with me…",1500,72],
+[10.5,17.5,"Your brain can’t look away",1500,64],
+[18,19.8,"It’s getting faster…",1500,72]
+];
+function text(s,y,size,a,col){x.save();x.globalAlpha=a;x.fillStyle=col||'#fff';x.font='800 '+size+'px system-ui,-apple-system,Segoe UI,sans-serif';x.textAlign='center';x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=20;x.fillText(s,CX,y);x.restore()}
+function draw(t){
+  const hue=(t*14)%360;
+  const g=x.createRadialGradient(CX,CY,50,CX,CY,1200);
+  g.addColorStop(0,'hsl('+hue+',60%,12%)');g.addColorStop(1,'#05050a');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  let shake=t>19?(t-19)*(t<25?1.6:0):0;
+  x.save();x.translate((Math.random()-.5)*shake*4,(Math.random()-.5)*shake*4);
+  const vis=Math.floor(40+sm(0,10,t)*(N-40));
+  const k=sm(10,14,t)*(1-sm(18,22,t));
+  const spd=1+Math.max(0,t-18)*1.6;
+  const imp=t>24?1-sm(24,25,t):1;
+  if(t<25.05){
+  for(let i=0;i<vis;i++){
+    const a=i*0.5+t*0.8*spd,r=20+i*2.0;
+    const sx=CX+Math.cos(a)*r,sy=CY+Math.sin(a)*r;
+    const col=i%12,row=Math.floor(i/12);
+    const gx=90+col*90,gy=450+row*52+Math.sin(t*3+col*0.6+row*0.3)*30;
+    let px=sx+(gx-sx)*k,py=sy+(gy-sy)*k;
+    px=CX+(px-CX)*imp;py=CY+(py-CY)*imp;
+    const sz=(7+Math.sin(t*4+i)*3)*(t>20?1+(t-20)*0.15:1);
+    x.fillStyle='hsl('+((hue+i*3.5)%360)+',90%,60%)';
+    x.shadowColor=x.fillStyle;x.shadowBlur=18;
+    x.beginPath();x.arc(px,py,sz,0,6.283);x.fill();
+  }
+  x.shadowBlur=0;}
+  x.restore();
+  // countdown 20-25
+  if(t>=20&&t<25){
+    const n=5-Math.floor(t-20),f=(t-20)%1,s=1+(1-f)*0.5;
+    x.save();x.translate(CX,CY);x.scale(s,s);
+    text(String(n),0+70,260,1-f*0.4,'#fff');x.restore();
+  }
+  // burst at 25
+  if(t>=25){
+    const dt=t-25;
+    if(dt<0.25){x.fillStyle='rgba(255,255,255,'+(0.9*(1-dt/0.25))+')';x.fillRect(0,0,W,H)}
+    for(let i=0;i<220;i++){
+      const ang=i*2.39996,sp=250+(i*37%550);
+      const px=CX+Math.cos(ang)*sp*dt,py=CY+Math.sin(ang)*sp*dt+420*dt*dt;
+      const al=Math.max(0,1-dt/3.2);
+      x.globalAlpha=al;x.fillStyle='hsl('+((i*17+hue)%360)+',95%,62%)';
+      x.fillRect(px,py,14,14);
+    }
+    x.globalAlpha=1;
+  }
+  if(t>=25.2&&t<28.2){const a=sm(25.2,25.6,t)*(1-sm(27.8,28.2,t));
+    text("Told you. 😏",760,130,a);text("(You watched all 25 seconds)",880,48,a*.85);}
+  if(t>=28.2){const a=sm(28.2,28.6,t)*(1-sm(29.6,30,t));
+    text("Follow for part 2 🔁",1500,76,a,'#ffd84d');}
+  for(const b of beats){
+    if(t>=b[0]&&t<=b[1]){const a=Math.min(sm(b[0],b[0]+0.3,t),1-sm(b[1]-0.3,b[1],t));text(b[2],b[3],b[4],a)}
+  }
+  // progress bar (inside top safe zone)
+  x.fillStyle='rgba(255,255,255,.2)';x.fillRect(60,150,W-120,8);
+  x.fillStyle='#fff';x.fillRect(60,150,(W-120)*t/30,8);
+}
+let t0=null,on=false;
+function loop(now){
+  if(!on)return;
+  if(t0===null)t0=now;
+  let t=(now-t0)/1000;
+  if(t>=30){t0=now;t=0}
+  draw(t);requestAnimationFrame(loop);
+}
+document.getElementById('start').addEventListener('click',e=>{e.currentTarget.style.display='none';on=true;t0=null;requestAnimationFrame(loop)});
+draw(1);
+</script>
+</body>
+</html>

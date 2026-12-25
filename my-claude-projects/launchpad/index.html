@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>LaunchPad – Say it. We ship it.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f2eeff;--card:#fff;--ink:#14123a;--mut:#5d5a82;--line:#d9d3f5;--vio:#6a45ff;--pink:#ff4f9a;--sun:#ffd23f;--mint:#17c995;--sh:#14123a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0d2b;--card:#1a1744;--ink:#f3f0ff;--mut:#a9a5d6;--line:#322e6b;--sh:#000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0d2b;--card:#1a1744;--ink:#f3f0ff;--mut:#a9a5d6;--line:#322e6b;--sh:#000;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4,.logo{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:800;font-size:22px;display:flex;align-items:center;gap:8px}
+.logo i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--sun);box-shadow:3px 3px 0 var(--sh);transform:rotate(-8deg)}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;margin-left:10px;padding:8px 14px;border:2px solid var(--ink);border-radius:99px}
+nav a:hover{background:var(--sun);color:#14123a}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:26px 0 40px}
+h1{font-size:clamp(40px,7vw,76px);line-height:.98;letter-spacing:-2.5px;margin:0 0 16px;font-weight:800}
+h1 span{display:inline-block;background:var(--pink);color:#fff;padding:0 14px 4px;border-radius:14px;transform:rotate(-2deg);box-shadow:5px 5px 0 var(--sh)}
+.sub{color:var(--mut);font-size:18px;max-width:460px;margin:0 0 22px}
+.box{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:20px;box-shadow:7px 7px 0 var(--sh)}
+label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 13px}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.gap{height:12px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:11px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;font:inherit;font-weight:700;cursor:pointer}
+.seg button.on{border-color:var(--ink);background:var(--sun);color:#14123a;box-shadow:3px 3px 0 var(--sh)}
+.go{width:100%;margin-top:16px;padding:15px;border:2px solid var(--ink);border-radius:14px;background:var(--vio);color:#fff;font:inherit;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;cursor:pointer;box-shadow:4px 4px 0 var(--sh);transition:transform .12s,box-shadow .12s}
+.go:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sh)}
+.go:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--sh)}
+.go:disabled{opacity:.7;cursor:wait}
+.steps{display:none;margin-top:12px;font-size:14px;font-weight:500;color:var(--mut)}
+.steps .ok{color:var(--mint);font-weight:700}
+.done{display:none;margin-top:12px;padding:13px;border-radius:12px;background:var(--mint);color:#06281e;font-weight:700;font-size:14px}
+.done a{text-decoration:underline;cursor:pointer}
+.stage{position:relative;display:grid;place-items:center;min-height:430px}
+.stage::before{content:"";position:absolute;width:min(380px,90%);aspect-ratio:1;border-radius:46% 54% 60% 40%/50% 40% 60% 50%;background:var(--sun);transform:rotate(12deg)}
+.stage::after{content:"";position:absolute;width:74px;height:74px;border-radius:50%;background:var(--pink);right:6%;top:6%;border:2px solid var(--ink)}
+.live{position:relative;z-index:1;width:100%;display:grid;place-items:center}
+.cap{position:relative;z-index:1;margin-top:10px;font-weight:700;font-size:13px;background:var(--card);border:2px solid var(--ink);border-radius:99px;padding:5px 14px}
+.browser{width:min(400px,100%);border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:7px 7px 0 var(--sh);transition:all .3s}
+.bar{display:flex;gap:6px;align-items:center;background:var(--bg);padding:9px 12px;font-size:12px;color:var(--mut);border-bottom:2px solid var(--ink)}
+.bar b{width:9px;height:9px;border-radius:50%;background:var(--pink)}.bar b:nth-child(2){background:var(--sun)}.bar b:nth-child(3){background:var(--mint)}.bar em{font-style:normal;margin-left:6px}
+.site{padding:34px 22px;color:#fff;text-align:center}
+.site h4{font-size:30px;line-height:1.05;margin:0 0 8px;letter-spacing:-1px;overflow-wrap:anywhere}
+.site p{margin:0 auto 16px;max-width:300px;font-size:14px;opacity:.95}
+.site .btn{display:inline-block;background:#fff;color:#14123a;padding:9px 20px;border-radius:99px;font-weight:800;font-size:14px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;padding:14px;background:var(--card)}
+.feats div{border:2px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700}
+.phone{width:236px;border:9px solid var(--ink);border-radius:36px;overflow:hidden;background:var(--card);box-shadow:7px 7px 0 var(--sh)}
+.phone .hd{color:#fff;padding:30px 16px 20px;font-weight:800;font-size:21px;font-family:"Bricolage Grotesque",sans-serif;overflow-wrap:anywhere}
+.phone .it{margin:9px 10px;padding:11px;border:2px solid var(--line);border-radius:12px;font-size:13px;font-weight:700}
+.phone .fab{margin:12px 10px 16px;padding:12px;border-radius:14px;color:#fff;text-align:center;font-weight:800;font-size:14px}
+h2{font-size:clamp(30px,5vw,46px);letter-spacing:-1.5px;margin:30px 0 6px;line-height:1.05}
+.lead{color:var(--mut);margin:0 0 18px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.tools input{max-width:270px;border-color:var(--ink)}
+.chip{padding:9px 16px;border-radius:99px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.chip.on{background:var(--vio);color:#fff;box-shadow:3px 3px 0 var(--sh)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:16px;cursor:pointer;box-shadow:5px 5px 0 var(--sh);transition:transform .12s,box-shadow .12s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--sh)}
+.card:nth-child(3n+2){border-radius:20px 20px 34px 20px}.card:nth-child(3n){border-radius:34px 20px 20px 20px}
+.ic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:28px;margin-bottom:12px;border:2px solid var(--ink)}
+.card h3{margin:0;font-size:19px}.card p{margin:4px 0 12px;color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--bg);border:2px solid var(--line)}
+.tag.new{background:var(--sun);color:#14123a;border-color:var(--ink)}
+.empty{color:var(--mut);padding:20px 0}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:44px 0 30px}
+#modal{position:fixed;inset:0;background:#14123acc;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+#modal.show{display:flex}
+#modal.show .sheet{animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.sheet{background:var(--bg);border:2px solid var(--ink);border-radius:22px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:18px;display:grid;gap:14px;justify-items:center}
+.sheet .top{display:flex;justify-content:space-between;align-items:center;width:100%;font-weight:700;font-size:14px}
+.x{border:2px solid var(--ink);background:var(--sun);color:#14123a;border-radius:99px;padding:6px 14px;cursor:pointer;font:inherit;font-weight:700}
+.meta{font-size:14px;color:var(--mut);width:100%}.meta b{color:var(--ink)}
+.cf{position:fixed;top:-12px;width:10px;height:14px;z-index:30;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+nav>div:last-child{display:flex;gap:2px;overflow-x:auto;max-width:68%}nav a{white-space:nowrap}
+.tick{background:var(--ink);color:var(--bg);border-radius:14px;transform:rotate(-1deg);overflow:hidden;white-space:nowrap;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;padding:13px 0;margin:6px 0 20px}
+.tick div{display:inline-block;animation:mq 40s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sec{padding-top:34px}
+.s3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.st,.post,.fc,.plan{background:var(--card);border:2px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--sh)}
+.st{padding:20px}.st b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sun);color:#14123a;border:2px solid var(--ink);font:800 20px "Bricolage Grotesque",sans-serif;margin-bottom:10px}
+.st h3{margin:0 0 4px}.st p{margin:0;color:var(--mut);font-size:14px}
+.tog{display:inline-flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden;margin-bottom:24px}
+.tog button{border:0;background:var(--card);color:var(--ink);font:inherit;font-weight:700;padding:9px 18px;cursor:pointer}
+.tog button.on{background:var(--ink);color:var(--bg)}
+.plan{padding:22px;display:flex;flex-direction:column;position:relative}
+.plan.pop{background:var(--vio);color:#fff;transform:translateY(-8px);box-shadow:8px 8px 0 var(--sh)}
+.plan.pop .pm{color:#e6defe}
+.plan h3{margin:0;font-size:22px}
+.price{font:800 46px "Bricolage Grotesque",sans-serif;letter-spacing:-2px;margin:8px 0 2px}.price small{font:500 15px "DM Sans",sans-serif;letter-spacing:0}
+.pm{color:var(--mut);font-size:14px;margin:0 0 14px}
+.plan ul{list-style:none;padding:0;margin:0 0 18px;flex:1;font-size:14px;font-weight:500}
+.plan li{padding:5px 0}.plan li::before{content:"✓ ";font-weight:800;color:var(--mint)}
+.pb{padding:12px;border:2px solid var(--ink);border-radius:12px;background:var(--sun);color:#14123a;font-weight:800;text-align:center;text-decoration:none}
+.badge{position:absolute;top:-14px;right:18px;background:var(--pink);color:#fff;border:2px solid var(--ink);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:800}
+.fc{padding:24px;text-align:center}
+.av{width:108px;height:108px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;color:#fff;font:800 38px "Bricolage Grotesque",sans-serif;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--sh)}
+.fc h3{margin:0;font-size:22px}.rl{display:inline-block;margin:6px 0 8px;background:var(--sun);color:#14123a;border:2px solid var(--ink);border-radius:99px;font-size:12px;font-weight:800;padding:2px 12px}
+.fc p{margin:0;color:var(--mut);font-size:14px}
+.post{overflow:hidden}.post .im{height:126px;display:grid;place-items:center;font-size:48px;border-bottom:2px solid var(--ink)}
+.post .pt{padding:16px}.post h3{margin:0 0 6px;font-size:18px}.post p{margin:0 0 8px;color:var(--mut);font-size:14px}.post small{font-weight:700;color:var(--vio)}
+.duo{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+details{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:13px 16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}details p{margin:8px 0 0;color:var(--mut);font-size:14px}
+.cbox{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:20px;box-shadow:7px 7px 0 var(--sh)}
+#cok{display:none;margin-top:12px;padding:12px;border-radius:12px;font-weight:700;font-size:14px}
+.foot{margin-top:50px;background:var(--ink);color:var(--bg);border-radius:26px 26px 0 0;padding:34px 26px 18px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+.foot h4{margin:0 0 8px;font-size:15px}.foot a{display:block;color:var(--bg);opacity:.8;text-decoration:none;font-size:14px;padding:2px 0}.foot a:hover{opacity:1;text-decoration:underline}
+.foot p{margin:6px 0 0;opacity:.75;font-size:14px;max-width:260px}.copy{grid-column:1/-1;border-top:1px solid #ffffff33;padding-top:14px;font-size:13px;opacity:.7}
+.wrap{position:relative;z-index:1}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;padding:12px 14px;border-radius:0 0 20px 20px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px)}
+#prog{position:fixed;top:0;left:0;width:100%;height:6px;background:linear-gradient(90deg,var(--pink),var(--sun),var(--mint));transform-origin:0 50%;transform:scaleX(0);z-index:50}
+#bg3{position:fixed;inset:0;perspective:900px;pointer-events:none;z-index:0;overflow:hidden}
+.cube{position:absolute;top:0;transform-style:preserve-3d}
+.cube i{position:absolute;inset:0;border:2px solid var(--ink);opacity:.55}
+.stage,.s3,.grid,.duo{perspective:1100px}
+.live{transform-style:preserve-3d}
+.card,.plan,.post,.fc,.st{will-change:transform}
+@media(max-width:700px){#bg3{opacity:.5}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.duo{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.plan.pop{transform:none}.stage{min-height:380px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div id="prog"></div><div id="bg3"></div>
+<div class="wrap">
+<nav><div class="logo"><i>🚀</i>LaunchPad</div><div><a href="#build">Build</a><a href="#store">Explore</a><a href="#pricing">Pricing</a><a href="#team">Founders</a><a href="#blog">Blog</a><a href="#support">Support</a><a href="#contact">Contact</a></div></nav>
+<section class="hero" id="build">
+<div>
+<h1>Say it. We <span>ship it.</span></h1>
+<p class="sub">Describe the website or mobile app you dream of. Watch it take shape on the right, then publish it live in one click.</p>
+<div class="box">
+<label for="nm">Name your project</label><input id="nm" maxlength="30" placeholder="e.g. FreshBasket">
+<div class="gap"></div>
+<label for="idea">What should it do?</label>
+<textarea id="idea" placeholder="e.g. Order fresh vegetables from local farmers, track delivery, and pay online."></textarea>
+<div class="gap"></div>
+<label>Publish it as</label>
+<div class="seg"><button class="on" data-t="Website">🌐 Website</button><button data-t="App">📱 Mobile app</button></div>
+<button class="go" id="go">Publish my idea</button>
+<div class="steps" id="steps"></div><div class="done" id="done"></div>
+</div></div>
+<div class="stage"><div class="live" id="live"></div></div>
+</section>
+<div class="tick"><div id="mq"></div></div>
+<section class="sec" id="how"><h2>From idea to live in three steps</h2><p class="lead">No code, no setup, no waiting on a developer.</p>
+<div class="s3"><div class="st"><b>1</b><h3>Describe it</h3><p>Write what you want in plain words and choose a website or a mobile app.</p></div><div class="st"><b>2</b><h3>Watch it take shape</h3><p>See a live preview update as you type, then tweak the name and details.</p></div><div class="st"><b>3</b><h3>Publish it</h3><p>One click puts it live and lists it in the community store for everyone to explore.</p></div></div></section>
+<section class="sec" id="store">
+<h2>Fresh from the community</h2>
+<p class="lead">Browse sites and apps people just launched. Tap any card to open it.</p>
+<div class="tools"><input id="q" placeholder="Search sites and apps" aria-label="Search"><button class="chip on" data-f="All">All</button><button class="chip" data-f="Website">Websites</button><button class="chip" data-f="App">Apps</button></div>
+<div class="grid" id="grid"></div>
+</section>
+<section class="sec" id="pricing"><h2>Simple pricing for every idea</h2><p class="lead">Start free. Upgrade when your idea starts to grow. Sample prices for this demo.</p>
+<div class="tog"><button class="on" data-p="m">Monthly</button><button data-p="y">Yearly: save 20%</button></div>
+<div class="s3">
+<div class="plan"><h3>Starter</h3><div class="price">₹0<small> /month</small></div><p class="pm">For trying out your first idea.</p><ul><li>1 published website or app</li><li>Listing in the community store</li><li>LaunchPad subdomain</li><li>Community support</li></ul><a class="pb" href="#build">Start free</a></div>
+<div class="plan pop"><span class="badge">Most popular</span><h3>Creator</h3><div class="price"><span data-m="₹499" data-y="₹399">₹499</span><small> /month</small></div><p class="pm">For makers launching regularly.</p><ul><li>10 published websites or apps</li><li>Your own custom domain</li><li>Remove LaunchPad branding</li><li>Priority email support</li></ul><a class="pb" href="#build">Choose Creator</a></div>
+<div class="plan"><h3>Business</h3><div class="price"><span data-m="₹1,499" data-y="₹1,199">₹1,499</span><small> /month</small></div><p class="pm">For teams and growing brands.</p><ul><li>Unlimited websites and apps</li><li>Team members and roles</li><li>Analytics dashboard</li><li>Dedicated support</li></ul><a class="pb" href="#contact">Talk to us</a></div>
+</div></section>
+<section class="sec" id="team"><h2>Meet the founders</h2><p class="lead">Three people with one goal: make publishing an idea as easy as describing it.</p>
+<div class="s3">
+<div class="fc"><div class="av" style="background:linear-gradient(135deg,#6a45ff,#ff4f9a)">S</div><h3>Shivanand</h3><span class="rl">Co-founder</span><p>Making sure every idea gets a fair shot at going live.</p></div>
+<div class="fc"><div class="av" style="background:linear-gradient(135deg,#ff4f9a,#ff9a3f)">NM</div><h3>Nischit Mallikarjun</h3><span class="rl">Co-founder</span><p>Turning big ideas into things people can actually use.</p></div>
+<div class="fc"><div class="av" style="background:linear-gradient(135deg,#17c995,#2f7bff)">RW</div><h3>Raghav Wadikar</h3><span class="rl">Co-founder</span><p>Keeping the experience simple for first-time builders.</p></div>
+</div></section>
+<section class="sec" id="blog"><h2>From the blog</h2><p class="lead">Tips for turning ideas into launches. Sample posts for this demo.</p>
+<div class="s3">
+<div class="post"><div class="im" style="background:#ffd23f">💡</div><div class="pt"><h3>How to describe your app idea in three sentences</h3><p>A clear idea builds faster. Here is a simple formula that works.</p><small>5 min read</small></div></div>
+<div class="post"><div class="im" style="background:#ff9ec7">⚖️</div><div class="pt"><h3>Website or mobile app: which should you launch first?</h3><p>Compare cost, speed and reach before you decide.</p><small>6 min read</small></div></div>
+<div class="post"><div class="im" style="background:#9be8cf">✅</div><div class="pt"><h3>From sketch to live link: a launch-day checklist</h3><p>Everything to check before you share your idea with the world.</p><small>4 min read</small></div></div>
+</div></section>
+<section class="sec duo">
+<div id="support"><h2>Support</h2><p class="lead">Quick answers to common questions.</p>
+<details><summary>Do I need to know how to code?</summary><p>No. Describe your idea in plain words and LaunchPad builds the first version for you.</p></details>
+<details><summary>How long does publishing take?</summary><p>A few seconds in this demo. Your project appears in the store right after you press Publish.</p></details>
+<details><summary>Can I publish a mobile app?</summary><p>Yes. Choose Mobile app before publishing and you get an app-style preview and listing.</p></details>
+<details><summary>Can I change my project after publishing?</summary><p>Yes. Publish again with a new description, or reach out to us and we will help.</p></details>
+<details><summary>How do I cancel a paid plan?</summary><p>You can cancel any time from your account. You keep your plan until the end of the billing period.</p></details></div>
+<div id="contact"><h2>Contact us</h2><p class="lead">Questions, ideas or partnerships? Write to us.</p>
+<div class="cbox"><label for="cn">Your name</label><input id="cn" maxlength="60"><div class="gap"></div><label for="ce">Email</label><input id="ce" type="email" maxlength="80"><div class="gap"></div><label for="cm">Message</label><textarea id="cm"></textarea><button class="go" id="send">Send message</button><div id="cok"></div></div></div>
+</section>
+<div class="foot"><div><div class="logo"><i>🚀</i>LaunchPad</div><p>Say it. We ship it. Turn any idea into a live website or app.</p></div>
+<div><h4>Product</h4><a href="#build">Build</a><a href="#store">Explore</a><a href="#pricing">Pricing</a></div>
+<div><h4>Company</h4><a href="#team">Founders</a><a href="#blog">Blog</a><a href="#contact">Contact</a></div>
+<div><h4>Help</h4><a href="#support">Support</a><a href="#how">How it works</a></div>
+<div class="copy">© 2026 LaunchPad. Prototype: published ideas are saved in this browser only.</div></div>
+</div>
+<div id="modal"><div class="sheet" id="sheet"></div></div>
+<script>
+var KEY='launchpad_items',type='Website',filter='All';
+var seed=[
+{id:'s1',name:'FarmFresh',type:'App',idea:'Order fresh vegetables from local farmers, track delivery, pay online.',hue:150,by:'Asha'},
+{id:'s2',name:'Chai & Co',type:'Website',idea:'A cozy cafe website with menu, gallery, and table booking.',hue:20,by:'Rohan'},
+{id:'s3',name:'FitStreak',type:'App',idea:'Daily workout tracker with streaks, reminders, and friend challenges.',hue:340,by:'Meera'},
+{id:'s4',name:'PixelFolio',type:'Website',idea:'Portfolio site for freelance photographers with client galleries.',hue:235,by:'Kabir'},
+{id:'s5',name:'StudyBuddy',type:'App',idea:'Find study partners, share notes, and schedule group sessions.',hue:275,by:'Isha'},
+{id:'s6',name:'Handmade Hub',type:'Website',idea:'Online shop for local artisans to sell crafts and take orders.',hue:190,by:'Neha'}];
+var mine=[];
+try{mine=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){mine=[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(mine))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function grad(h){return 'linear-gradient(135deg,hsl('+h+',80%,56%),hsl('+(h+50)+',85%,42%))'}
+function tagline(i){var t=i.split(/[.!?]/)[0].trim();return t.length>90?t.slice(0,87)+'…':t}
+function feats(i){var p=i.replace(/\band\b/gi,',').split(/[,.;]/).map(function(x){return x.trim()}).filter(function(x){return x.length>3});
+var r=p.slice(1,4).map(function(x){x=x.length>26?x.slice(0,24)+'…':x;return esc(x.charAt(0).toUpperCase()+x.slice(1))});
+return r.length?r:['Easy to use','Fast and secure','Works anywhere']}
+function mock(x){
+var url='launchpad.app/'+x.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),f=feats(x.idea);
+if(x.type==='App')return '<div class="phone"><div class="hd" style="background:'+grad(x.hue)+'">'+esc(x.name)+'</div>'+f.map(function(a){return '<div class="it">✨ '+a+'</div>'}).join('')+'<div class="fab" style="background:'+grad(x.hue)+'">Get started</div></div>';
+return '<div class="browser"><div class="bar"><b></b><b></b><b></b><em>'+esc(url)+'</em></div><div class="site" style="background:'+grad(x.hue)+'"><h4>'+esc(x.name)+'</h4><p>'+esc(tagline(x.idea))+'</p><span class="btn">Get started</span></div><div class="feats">'+f.map(function(a){return '<div>✨ '+a+'</div>'}).join('')+'</div></div>'}
+function live(){
+var n=document.getElementById('nm').value.trim()||'Your idea',i=document.getElementById('idea').value.trim()||'Start typing and watch it take shape, live.';
+document.getElementById('live').innerHTML=mock({name:n,idea:i,type:type,hue:hash(n+i)%360})}
+function render(){
+var q=document.getElementById('q').value.toLowerCase(),g=document.getElementById('grid');
+var list=all().filter(function(x){return(filter==='All'||x.type===filter)&&(x.name+' '+x.idea).toLowerCase().indexOf(q)>-1});
+g.innerHTML=list.length?list.map(function(x){return '<div class="card" data-id="'+x.id+'"><div class="ic" style="background:'+grad(x.hue)+'">'+esc(x.name.charAt(0).toUpperCase())+'</div><h3>'+esc(x.name)+'</h3><p>'+esc(tagline(x.idea))+'</p><span class="tag">'+(x.type==='App'?'📱 App':'🌐 Website')+'</span> '+(x.mine?'<span class="tag new">New</span>':'')+'</div>'}).join(''):'<div class="empty">No matches. Try another word, or publish your own idea above.</div>'}
+function all(){return mine.concat(seed)}
+function open_(id){
+var x=all().filter(function(a){return a.id===id})[0];if(!x)return;
+document.getElementById('sheet').innerHTML='<div class="top"><span>'+(x.type==='App'?'📱 Mobile app':'🌐 Website')+' preview</span><button class="x" id="cl">Close</button></div>'+mock(x)+'<div class="meta"><b>'+esc(x.name)+'</b>: '+esc(x.idea)+'<br>By '+esc(x.by||'You')+'</div>';
+document.getElementById('modal').classList.add('show')}
+function confetti(){var c=['#ff4f9a','#ffd23f','#17c995','#6a45ff'];for(var i=0;i<46;i++){var d=document.createElement('i');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%4];d.style.animationDelay=Math.random()*.5+'s';d.style.borderRadius=i%2?'50%':'2px';document.body.appendChild(d);setTimeout(function(e){e.remove()},2600,d)}}
+document.getElementById('grid').addEventListener('click',function(e){var c=e.target.closest('.card');if(c)open_(c.dataset.id)});
+document.getElementById('modal').addEventListener('click',function(e){if(e.target.id==='modal'||e.target.id==='cl')this.classList.remove('show')});
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('nm').addEventListener('input',live);document.getElementById('idea').addEventListener('input',live);
+document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){filter=b.dataset.f;document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c===b)});render()}});
+document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){type=b.dataset.t;document.querySelectorAll('.seg button').forEach(function(c){c.classList.toggle('on',c===b)});live()}});
+document.getElementById('go').onclick=function(){
+var idea=document.getElementById('idea').value.trim(),nm=document.getElementById('nm').value.trim();
+if(idea.length<10){document.getElementById('idea').focus();return}
+if(!nm){nm=idea.split(/\s+/).slice(0,2).join(' ').replace(/[^\w\s]/g,'');nm=nm.charAt(0).toUpperCase()+nm.slice(1)}
+var btn=this,st=document.getElementById('steps'),dn=document.getElementById('done');
+btn.disabled=true;dn.style.display='none';st.style.display='block';st.innerHTML='';
+var s=['Reading your idea','Designing '+(type==='App'?'the app screens':'the pages'),'Building it','Going live'],i=0;
+(function step(){
+if(i>0)st.children[i-1].className='ok';
+if(i<s.length){st.insertAdjacentHTML('beforeend','<div>⏳ '+s[i]+'…</div>');i++;setTimeout(step,650);return}
+Array.prototype.forEach.call(st.children,function(c,k){c.className='ok';c.textContent='✅ '+s[k]});
+var id='u'+Date.now();
+mine.unshift({id:id,name:nm,type:type,idea:idea,hue:hash(nm+idea)%360,by:'You',mine:true});save();render();confetti();
+dn.style.display='block';dn.innerHTML='🎉 '+esc(nm)+' is live! <a id="vw">Open it</a> or find it in the community below.';
+document.getElementById('vw').onclick=function(){open_(id)};
+btn.disabled=false})()};
+document.getElementById('mq').innerHTML=Array(9).join('🌐 Websites ✦ 📱 Mobile apps ✦ 🚀 Live in minutes ✦ 💡 Just describe it ✦ ');
+document.querySelectorAll('.tog button').forEach(function(b){b.onclick=function(){var y=b.dataset.p==='y';document.querySelectorAll('.tog button').forEach(function(c){c.classList.toggle('on',c===b)});document.querySelectorAll('[data-m]').forEach(function(e){e.textContent=y?e.dataset.y:e.dataset.m})}});
+document.getElementById('send').onclick=function(){var n=document.getElementById('cn').value.trim(),em=document.getElementById('ce').value.trim(),m=document.getElementById('cm').value.trim(),o=document.getElementById('cok');o.style.display='block';
+if(!n||!m||em.indexOf('@')<1){o.style.background='var(--pink)';o.style.color='#fff';o.textContent='Add your name, a valid email and a message to send.';return}
+o.style.background='var(--mint)';o.style.color='#06281e';o.textContent='Thanks, '+n+'! This demo form does not send email yet.';document.getElementById('cn').value=document.getElementById('ce').value=document.getElementById('cm').value=''};
+(function(){
+if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var bg=document.getElementById('bg3'),pg=document.getElementById('prog'),lv=document.getElementById('live'),cs=[],tk=0,mx=0,my=0,tc=null;
+var fc=['rotateY(0deg)','rotateY(90deg)','rotateY(180deg)','rotateY(-90deg)','rotateX(90deg)','rotateX(-90deg)'],col=['#ff4f9a','#ffd23f','#17c995','#6a45ff','#ff9a3f','#2f7bff'];
+[[4,10,64,.35],[90,30,48,.6],[8,55,40,.9],[93,70,76,.25],[3,90,56,.5],[88,100,44,.8]].forEach(function(d,n){
+var c=document.createElement('div');c.className='cube';c.style.cssText='left:'+d[0]+'%;width:'+d[2]+'px;height:'+d[2]+'px';
+for(var k=0;k<6;k++){var f=document.createElement('i');f.style.background=col[n];f.style.transform=fc[k]+' translateZ('+d[2]/2+'px)';c.appendChild(f)}
+bg.appendChild(c);cs.push({e:c,s:d[3],b:d[1]/100,z:(n%3-1)*120})});
+function cl(v){return v<0?0:v>1?1:v}
+function frame(){tk=0;var sy=scrollY,vh=innerHeight,H=document.documentElement.scrollHeight-vh,L=vh+240;
+pg.style.transform='scaleX('+(H>0?sy/H:0)+')';
+cs.forEach(function(c,i){var y=(((c.b*vh-sy*c.s*.5)%L)+L)%L-120;
+c.e.style.transform='translate3d('+(mx*40*c.s)+'px,'+y+'px,'+c.z+'px) rotateX('+(sy*.12*c.s+i*30)+'deg) rotateY('+(sy*.2*c.s+mx*60)+'deg)'});
+lv.style.transform='rotateY('+(mx*16+sy*.04)+'deg) rotateX('+(-my*12-sy*.03)+'deg)';
+var els=document.querySelectorAll('.s3>*,.grid>.card,.sec>h2,.sec>.lead,.duo>div,.tick'),pi=null,ix=0;
+els.forEach(function(el){var r=el.getBoundingClientRect();
+if(el.parentNode!==pi){pi=el.parentNode;ix=0}else ix++;
+var p=cl((vh-r.top-(ix%4)*40)/(vh*.45)),q=1-p;
+el.style.opacity=.08+.92*p;
+el.style.rotate=el.classList.contains('fc')?'0 1 0 '+((ix%2?1:-1)*q*70)+'deg':'1 0 0 '+(q*45)+'deg';
+el.style.translate='0 '+(q*80)+'px '+(-q*160)+'px'})}
+function sched(){if(!tk){tk=1;requestAnimationFrame(frame)}}
+addEventListener('scroll',sched,{passive:true});addEventListener('resize',sched);
+addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;sched();
+var c=e.target.closest?e.target.closest('.card,.plan,.post,.fc,.st'):null;
+if(tc&&tc!==c){tc.style.transform='';tc=null}
+if(!c)return;tc=c;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+c.style.transform='perspective(700px) rotateX('+(-y*14)+'deg) rotateY('+(x*18)+'deg) translateZ(14px)'+(c.classList.contains('pop')?' translateY(-8px)':'')});
+frame();
+})();
+render();live();
+</script></body></html>
